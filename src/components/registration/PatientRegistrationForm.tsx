@@ -230,7 +230,7 @@ export function PatientRegistrationForm({ onSuccess }: PatientRegistrationFormPr
                   id="firstName"
                   value={formData.firstName}
                   onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  placeholder="Ali"
+                  placeholder="John"
                 />
               </div>
               <div className="space-y-2">
@@ -239,7 +239,7 @@ export function PatientRegistrationForm({ onSuccess }: PatientRegistrationFormPr
                   id="lastName"
                   value={formData.lastName}
                   onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  placeholder="Khan"
+                  placeholder="Doe"
                 />
               </div>
             </div>
@@ -285,7 +285,7 @@ export function PatientRegistrationForm({ onSuccess }: PatientRegistrationFormPr
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+923001234567"
+                  placeholder="+1234567890"
                 />
               </div>
               <div className="space-y-2">
@@ -295,7 +295,7 @@ export function PatientRegistrationForm({ onSuccess }: PatientRegistrationFormPr
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="ali.khan@example.com"
+                  placeholder="john@example.com"
                 />
               </div>
             </div>
@@ -306,7 +306,7 @@ export function PatientRegistrationForm({ onSuccess }: PatientRegistrationFormPr
                 id="address"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                placeholder="House 123, Street 4, Islamabad"
+                placeholder="123 Main St, City"
               />
             </div>
 
