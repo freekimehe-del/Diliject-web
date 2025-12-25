@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
 import { DashboardView } from '@/components/dashboard/DashboardView';
@@ -43,13 +44,31 @@ const sectionTitles: Record<string, { title: string; subtitle: string }> = {
 };
 
 const Index = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  useEffect(() => {
+    const path = location.pathname.substring(1); // remove leading slash
+    if (path === '' || path === 'dashboard') {
+      setActiveSection('dashboard');
+    } else if (path.startsWith('departments')) {
+      setActiveSection('departments');
+    } else {
+      setActiveSection(path);
+    }
+  }, [location]);
+
+  const handleNavigate = (section: string) => {
+    setActiveSection(section);
+    navigate(`/${section}`);
+  };
 
   const renderContent = () => {
     switch (activeSection) {
       case 'dashboard':
-        return <DashboardView onNavigate={setActiveSection} />;
+        return <DashboardView onNavigate={handleNavigate} />;
       case 'registration':
         return <div className="p-6"><PatientRegistrationForm /></div>;
       case 'doctors':
@@ -91,7 +110,7 @@ const Index = () => {
           </div>
         );
       default:
-        return <DashboardView onNavigate={setActiveSection} />;
+        return <DashboardView onNavigate={handleNavigate} />;
     }
   };
 
@@ -101,7 +120,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Sidebar
         activeSection={activeSection}
-        onSectionChange={setActiveSection}
+        onSectionChange={handleNavigate}
       />
 
       <main className={cn(
